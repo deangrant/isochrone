@@ -1,4 +1,5 @@
-import { type ChangeEvent, useCallback } from "react";
+import type { ChangeEvent } from "react";
+import { useCallback } from "react";
 import type { ReachabilityActions } from "@/contexts/ReachabilityContext/index.types";
 import type { ExcludeOptionValue } from "@/pages/Reachability/constants/exclude-options.constants";
 import type { TravelMode } from "@/pages/Reachability/constants/travel-modes.constants";

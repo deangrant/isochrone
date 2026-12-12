@@ -26,11 +26,11 @@ choose a home for pages, hooks, contexts, services, and related files.
 
 ## Files
 
-| File | Purpose |
-|------|--------|
-| [SKILL.md](SKILL.md) | Skill definition: rules, checklist, links (agent use) |
-| [reference.md](reference.md) | Full `src/` tree, folder tables, naming rules |
-| [examples.md](examples.md) | Code snippets for core, patterns, pages, hooks, services |
+| File                         | Purpose                                                  |
+| ---------------------------- | -------------------------------------------------------- |
+| [SKILL.md](SKILL.md)         | Skill definition: rules, checklist, links (agent use)    |
+| [reference.md](reference.md) | Full `src/` tree, folder tables, naming rules            |
+| [examples.md](examples.md)   | Code snippets for core, patterns, pages, hooks, services |
 
 ## See also
 

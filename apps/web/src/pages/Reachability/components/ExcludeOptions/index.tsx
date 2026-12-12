@@ -1,4 +1,5 @@
-import { type ChangeEvent, useCallback, useId } from "react";
+import type { ChangeEvent } from "react";
+import { useCallback, useId } from "react";
 import { Toggle } from "@/components/core/Toggle";
 import { EXCLUDE_OPTIONS } from "@/pages/Reachability/constants/exclude-options.constants";
 import styles from "./index.module.css";

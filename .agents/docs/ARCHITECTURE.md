@@ -42,8 +42,8 @@ flowchart LR
 
 ## Repository packages
 
-| Package | Role |
-| ------- | ---- |
+| Package                      | Role                                                                                      |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
 | [`apps/web`](../../apps/web) | Vite React SPA: settings panel, lazy Mapbox map, geocoding, isochrone calculation, export |
 
 Root scripts orchestrate lint, test, build, skills validation, and React Doctor across the workspace.
@@ -86,29 +86,29 @@ Entry: [`apps/web/src/index.tsx`](../../apps/web/src/index.tsx) mounts [`App`](.
 
 `App` wires `createServices()` → `ServicesProvider` → `ReachabilityProvider` → `ReachabilityPage` → `ReachabilityLayout`.
 
-| Area | Path | Role |
-| ---- | ---- | ---- |
-| Services DI | [`services/app-services.ts`](../../apps/web/src/services/app-services.ts) | `AppServices`: geocoding + reachability ports |
-| Geocoding adapter | [`services/mapbox-geocoding-service.ts`](../../apps/web/src/services/mapbox-geocoding-service.ts) | Mapbox Geocoding v6 forward search |
-| Isochrone adapter | [`services/mapbox-isochrone-service.ts`](../../apps/web/src/services/mapbox-isochrone-service.ts) | Mapbox Isochrone API client |
-| Service ports | [`types/geocoding-service.types.ts`](../../apps/web/src/types/geocoding-service.types.ts), [`types/reachability-client.types.ts`](../../apps/web/src/types/reachability-client.types.ts) | `IGeocodingService`, `IReachabilityClient` |
-| Reachability state | [`contexts/ReachabilityContext/`](../../apps/web/src/contexts/ReachabilityContext/) | Settings, origin, calculation, map state |
-| Layout | [`pages/Reachability/ReachabilityLayout/`](../../apps/web/src/pages/Reachability/ReachabilityLayout/) | Panel + lazy `MapView` |
-| Settings panel | [`pages/Reachability/components/IsochronePanel/`](../../apps/web/src/pages/Reachability/components/IsochronePanel/) | Location, modes, intervals, calculate |
-| Map | [`pages/Reachability/components/MapView/`](../../apps/web/src/pages/Reachability/components/MapView/) | Mapbox GL; lazy-loaded |
-| Core UI | [`components/core/`](../../apps/web/src/components/core/) | Button, Input, Modal, Spinner, … |
-| Patterns | [`components/patterns/`](../../apps/web/src/components/patterns/) | Autocomplete, DateTimePicker |
-| Styles | [`styles/global.css`](../../apps/web/src/styles/global.css) | Global theme (Sora) |
+| Area               | Path                                                                                                                                                                                     | Role                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Services DI        | [`services/app-services.ts`](../../apps/web/src/services/app-services.ts)                                                                                                                | `AppServices`: geocoding + reachability ports |
+| Geocoding adapter  | [`services/mapbox-geocoding-service.ts`](../../apps/web/src/services/mapbox-geocoding-service.ts)                                                                                        | Mapbox Geocoding v6 forward search            |
+| Isochrone adapter  | [`services/mapbox-isochrone-service.ts`](../../apps/web/src/services/mapbox-isochrone-service.ts)                                                                                        | Mapbox Isochrone API client                   |
+| Service ports      | [`types/geocoding-service.types.ts`](../../apps/web/src/types/geocoding-service.types.ts), [`types/reachability-client.types.ts`](../../apps/web/src/types/reachability-client.types.ts) | `IGeocodingService`, `IReachabilityClient`    |
+| Reachability state | [`contexts/ReachabilityContext/`](../../apps/web/src/contexts/ReachabilityContext/)                                                                                                      | Settings, origin, calculation, map state      |
+| Layout             | [`pages/Reachability/ReachabilityLayout/`](../../apps/web/src/pages/Reachability/ReachabilityLayout/)                                                                                    | Panel + lazy `MapView`                        |
+| Settings panel     | [`pages/Reachability/components/IsochronePanel/`](../../apps/web/src/pages/Reachability/components/IsochronePanel/)                                                                      | Location, modes, intervals, calculate         |
+| Map                | [`pages/Reachability/components/MapView/`](../../apps/web/src/pages/Reachability/components/MapView/)                                                                                    | Mapbox GL; lazy-loaded                        |
+| Core UI            | [`components/core/`](../../apps/web/src/components/core/)                                                                                                                                | Button, Input, Modal, Spinner, …              |
+| Patterns           | [`components/patterns/`](../../apps/web/src/components/patterns/)                                                                                                                        | Autocomplete, DateTimePicker                  |
+| Styles             | [`styles/global.css`](../../apps/web/src/styles/global.css)                                                                                                                              | Global theme (Sora)                           |
 
 Context slices (prefer the narrow hook):
 
-| Hook | Concern |
-| ---- | ------- |
-| `useReachabilityOrigin` | Search query, suggestions, origin coordinates |
-| `useReachabilityCalculation` / `useReachabilityCalculationState` | Calculate, abort, result, errors |
-| `useReachabilityMap` / `useReachabilityMapState` | Contours, bounds, map view |
-| `useReachabilitySettingsState` | Travel mode, intervals, exclude, depart-at |
-| `useReachability` | Full context for layouts that need everything |
+| Hook                                                             | Concern                                       |
+| ---------------------------------------------------------------- | --------------------------------------------- |
+| `useReachabilityOrigin`                                          | Search query, suggestions, origin coordinates |
+| `useReachabilityCalculation` / `useReachabilityCalculationState` | Calculate, abort, result, errors              |
+| `useReachabilityMap` / `useReachabilityMapState`                 | Contours, bounds, map view                    |
+| `useReachabilitySettingsState`                                   | Travel mode, intervals, exclude, depart-at    |
+| `useReachability`                                                | Full context for layouts that need everything |
 
 ```mermaid
 flowchart TB
@@ -125,15 +125,15 @@ flowchart TB
 
 Page-local code lives under [`pages/Reachability/`](../../apps/web/src/pages/Reachability/).
 
-| Area | Path | Role |
-| ---- | ---- | ---- |
-| Calculation orchestration | [`utils/run-reachability-calculation.ts`](../../apps/web/src/pages/Reachability/utils/run-reachability-calculation.ts) | Build request, call port, return result or error |
-| Contour validation | [`utils/build-contours.ts`](../../apps/web/src/pages/Reachability/utils/build-contours.ts) | Unique increasing minute values |
-| Map fit padding | [`utils/map-fit-padding.ts`](../../apps/web/src/pages/Reachability/utils/map-fit-padding.ts), [`hooks/use-map-fit-padding.ts`](../../apps/web/src/pages/Reachability/hooks/use-map-fit-padding.ts) | Panel-aware `fitBounds` insets |
-| Map hooks | [`hooks/use-mapbox-map-lifecycle.ts`](../../apps/web/src/pages/Reachability/hooks/use-mapbox-map-lifecycle.ts), [`use-reachability-map-view-sync.ts`](../../apps/web/src/pages/Reachability/hooks/use-reachability-map-view-sync.ts), [`use-reachability-map-layer-sync.ts`](../../apps/web/src/pages/Reachability/hooks/use-reachability-map-layer-sync.ts) | Split map lifecycle, view, and layers |
-| Export services | [`services/geojson-download-service.ts`](../../apps/web/src/pages/Reachability/services/geojson-download-service.ts), [`services/wkt-download-service.ts`](../../apps/web/src/pages/Reachability/services/wkt-download-service.ts) | Client-side file download |
-| Constants | [`constants/travel-modes.constants.ts`](../../apps/web/src/pages/Reachability/constants/travel-modes.constants.ts), [`constants/reachability-layout.constants.ts`](../../apps/web/src/pages/Reachability/constants/reachability-layout.constants.ts) | Modes, breakpoints, UI copy |
-| Help content | [`constants/reachability-help-content.ts`](../../apps/web/src/pages/Reachability/constants/reachability-help-content.ts) | User guide modal copy |
+| Area                      | Path                                                                                                                                                                                                                                                                                                                                                         | Role                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Calculation orchestration | [`utils/run-reachability-calculation.ts`](../../apps/web/src/pages/Reachability/utils/run-reachability-calculation.ts)                                                                                                                                                                                                                                       | Build request, call port, return result or error |
+| Contour validation        | [`utils/build-contours.ts`](../../apps/web/src/pages/Reachability/utils/build-contours.ts)                                                                                                                                                                                                                                                                   | Unique increasing minute values                  |
+| Map fit padding           | [`utils/map-fit-padding.ts`](../../apps/web/src/pages/Reachability/utils/map-fit-padding.ts), [`hooks/use-map-fit-padding.ts`](../../apps/web/src/pages/Reachability/hooks/use-map-fit-padding.ts)                                                                                                                                                           | Panel-aware `fitBounds` insets                   |
+| Map hooks                 | [`hooks/use-mapbox-map-lifecycle.ts`](../../apps/web/src/pages/Reachability/hooks/use-mapbox-map-lifecycle.ts), [`use-reachability-map-view-sync.ts`](../../apps/web/src/pages/Reachability/hooks/use-reachability-map-view-sync.ts), [`use-reachability-map-layer-sync.ts`](../../apps/web/src/pages/Reachability/hooks/use-reachability-map-layer-sync.ts) | Split map lifecycle, view, and layers            |
+| Export services           | [`services/geojson-download-service.ts`](../../apps/web/src/pages/Reachability/services/geojson-download-service.ts), [`services/wkt-download-service.ts`](../../apps/web/src/pages/Reachability/services/wkt-download-service.ts)                                                                                                                           | Client-side file download                        |
+| Constants                 | [`constants/travel-modes.constants.ts`](../../apps/web/src/pages/Reachability/constants/travel-modes.constants.ts), [`constants/reachability-layout.constants.ts`](../../apps/web/src/pages/Reachability/constants/reachability-layout.constants.ts)                                                                                                         | Modes, breakpoints, UI copy                      |
+| Help content              | [`constants/reachability-help-content.ts`](../../apps/web/src/pages/Reachability/constants/reachability-help-content.ts)                                                                                                                                                                                                                                     | User guide modal copy                            |
 
 ```mermaid
 flowchart TB
@@ -150,12 +150,12 @@ flowchart TB
 
 Mapbox GL is a large vendor dependency (~1.8 MB / ~502 KB gzip) and is kept out of the initial JavaScript payload.
 
-| Boundary | Mechanism |
-| -------- | --------- |
-| `MapView` | `React.lazy` in `ReachabilityLayout` |
-| `mapbox-gl` | Dynamic `import()` inside map hooks; prefetch in layout `useEffect` |
-| `ExportContoursModal` | Lazy-loaded when user opens export |
-| Vendor chunk | `vite.config.ts` `manualChunks` isolates `mapbox-gl` |
+| Boundary              | Mechanism                                                           |
+| --------------------- | ------------------------------------------------------------------- |
+| `MapView`             | `React.lazy` in `ReachabilityLayout`                                |
+| `mapbox-gl`           | Dynamic `import()` inside map hooks; prefetch in layout `useEffect` |
+| `ExportContoursModal` | Lazy-loaded when user opens export                                  |
+| Vendor chunk          | `vite.config.ts` `manualChunks` isolates `mapbox-gl`                |
 
 Approximate production gzip sizes (run `pnpm build` to refresh): app shell ~70 KB, `mapbox` vendor ~502 KB.
 
@@ -163,17 +163,17 @@ Analysis: `pnpm analyze:bundle` → `apps/web/dist/stats.html`.
 
 ## Hard invariants
 
-| Invariant | Why |
-| --------- | --- |
-| Page-only Reachability code under `pages/Reachability/` | Clear ownership; shared UI stays in `components/` |
-| No component-layer barrel files | Direct imports; tree-shaking and explicit deps |
-| Top-level `constants/` (`mapbox.constants.ts` only) and `utils/` (DateTimePicker helpers only) | Prevent page logic leaking to app root |
-| `utils/` and `constants/` must not import component `index.types` | Layer inversion guard |
-| Depend on ports in `types/`; wire Mapbox in `services/app-services.ts` | DIP; testable with mocks |
-| Contour minutes unique and strictly increasing | Mapbox Isochrone API requirement |
-| Abort in-flight geocode/isochrone on unmount and re-calculate | Prevent stale state and React warnings |
-| Stable `useRef` identities in map hook effect deps | React Doctor / correctness |
-| `mapbox-gl` lazy-loaded; `MapView` behind `React.lazy` | Initial bundle size |
+| Invariant                                                                                      | Why                                               |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Page-only Reachability code under `pages/Reachability/`                                        | Clear ownership; shared UI stays in `components/` |
+| No component-layer barrel files                                                                | Direct imports; tree-shaking and explicit deps    |
+| Top-level `constants/` (`mapbox.constants.ts` only) and `utils/` (DateTimePicker helpers only) | Prevent page logic leaking to app root            |
+| `utils/` and `constants/` must not import component `index.types`                              | Layer inversion guard                             |
+| Depend on ports in `types/`; wire Mapbox in `services/app-services.ts`                         | DIP; testable with mocks                          |
+| Contour minutes unique and strictly increasing                                                 | Mapbox Isochrone API requirement                  |
+| Abort in-flight geocode/isochrone on unmount and re-calculate                                  | Prevent stale state and React warnings            |
+| Stable `useRef` identities in map hook effect deps                                             | React Doctor / correctness                        |
+| `mapbox-gl` lazy-loaded; `MapView` behind `React.lazy`                                         | Initial bundle size                               |
 
 ## Errors and contracts (high level)
 

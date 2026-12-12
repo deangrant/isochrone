@@ -10,7 +10,7 @@ reviewing documentation in TypeScript source.
 
 ## Files
 
-| File | Purpose |
-| ---- | ------- |
-| [SKILL.md](SKILL.md) | Required comment and JSDoc rules |
+| File                         | Purpose                                            |
+| ---------------------------- | -------------------------------------------------- |
+| [SKILL.md](SKILL.md)         | Required comment and JSDoc rules                   |
 | [reference.md](reference.md) | Worked examples for functions, classes, interfaces |

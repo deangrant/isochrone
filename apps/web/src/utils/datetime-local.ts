@@ -9,7 +9,8 @@ export const WEEKDAY_LABELS = [
   "Su",
 ] as const;
 
-const DATE_TIME_LOCAL_PATTERN = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/;
+const DATE_TIME_LOCAL_PATTERN =
+  /^(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})T(?<hours>\d{2}):(?<minutes>\d{2})$/u;
 
 const DATE_TIME_DISPLAY_FORMATTER = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -50,11 +51,11 @@ export function parseDateTimeLocal(value: string): Date | null {
     return null;
   }
 
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const hours = Number(match[4]);
-  const minutes = Number(match[5]);
+  const year = Number(match.groups?.year);
+  const month = Number(match.groups?.month);
+  const day = Number(match.groups?.day);
+  const hours = Number(match.groups?.hours);
+  const minutes = Number(match.groups?.minutes);
   const date = new Date(year, month - 1, day, hours, minutes);
 
   if (

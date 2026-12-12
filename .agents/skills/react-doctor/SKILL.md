@@ -27,11 +27,11 @@ Run `pnpm doctor:full` for a full codebase scan. Fix errors first, then warnings
 
 ## Scripts
 
-| Script | Command | Purpose |
-| ------ | ------- | ------- |
+| Script           | Command               | Purpose                            |
+| ---------------- | --------------------- | ---------------------------------- |
 | `doctor:changed` | `pnpm doctor:changed` | Regression check after React edits |
-| `doctor:full` | `pnpm doctor:full` | Full codebase scan |
-| `doctor` | `pnpm doctor …` | Passthrough for ad-hoc flags |
+| `doctor:full`    | `pnpm doctor:full`    | Full codebase scan                 |
+| `doctor`         | `pnpm doctor …`       | Passthrough for ad-hoc flags       |
 
 ## Cursor hook
 

@@ -3,10 +3,10 @@ import { Button } from "@/components/core/Button";
 import { Input } from "@/components/core/Input";
 import { MAX_TIME_INTERVALS } from "@/pages/Reachability/constants/contours.constants";
 import { MAX_TIME_INTERVAL_MINUTES } from "@/pages/Reachability/utils/build-contours";
+import type { IntervalRowActions } from "@/pages/Reachability/utils/time-interval-row-actions";
 import {
   getNextUniqueInterval,
   getRowActions,
-  type IntervalRowActions,
 } from "@/pages/Reachability/utils/time-interval-row-actions";
 import styles from "./index.module.css";
 import type { TimeIntervalsProps } from "./index.types";

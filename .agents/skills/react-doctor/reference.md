@@ -2,11 +2,11 @@
 
 ## Scripts (root package.json)
 
-| Script | Invokes |
-| ------ | ------- |
+| Script           | Invokes                                        |
+| ---------------- | ---------------------------------------------- |
 | `doctor:changed` | `react-doctor --verbose --scope changed --yes` |
-| `doctor:full` | `react-doctor --verbose --yes` |
-| `doctor` | `react-doctor` passthrough |
+| `doctor:full`    | `react-doctor --verbose --yes`                 |
+| `doctor`         | `react-doctor` passthrough                     |
 
 Version: see `devDependencies.react-doctor` in root `package.json` (catalog `0.9.1`).
 
@@ -20,11 +20,11 @@ Version: see `devDependencies.react-doctor` in root `package.json` (catalog `0.9
 
 ## Common isochrone fixes
 
-| Issue | Fix |
-| ----- | --- |
-| Ref object in effect deps | Pass stable ref identities individually |
-| Giant component | Split per map-hook pattern already in repo |
-| Missing lazy boundary | Keep `MapView` behind `React.lazy` |
+| Issue                     | Fix                                        |
+| ------------------------- | ------------------------------------------ |
+| Ref object in effect deps | Pass stable ref identities individually    |
+| Giant component           | Split per map-hook pattern already in repo |
+| Missing lazy boundary     | Keep `MapView` behind `React.lazy`         |
 
 ## Rule configuration
 

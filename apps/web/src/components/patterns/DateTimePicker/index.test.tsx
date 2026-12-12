@@ -8,8 +8,8 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DateTimePicker } from "./index";
 
-const PLACEHOLDER_TRIGGER = /select date and time/i;
-const SELECTED_TRIGGER = /22 Aug 2026, 15:30/i;
+const PLACEHOLDER_TRIGGER = /select date and time/iu;
+const SELECTED_TRIGGER = /22 Aug 2026, 15:30/iu;
 
 afterEach(() => {
   cleanup();

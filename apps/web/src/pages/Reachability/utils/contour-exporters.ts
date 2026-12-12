@@ -1,11 +1,7 @@
-import {
-  downloadGeoJson,
-  type GeoJsonDownloadOptions,
-} from "@/pages/Reachability/services/geojson-download-service";
-import {
-  downloadWkt,
-  type WktDownloadOptions,
-} from "@/pages/Reachability/services/wkt-download-service";
+import type { GeoJsonDownloadOptions } from "@/pages/Reachability/services/geojson-download-service";
+import { downloadGeoJson } from "@/pages/Reachability/services/geojson-download-service";
+import type { WktDownloadOptions } from "@/pages/Reachability/services/wkt-download-service";
+import { downloadWkt } from "@/pages/Reachability/services/wkt-download-service";
 import type { ContourExportFormat } from "@/pages/Reachability/types/export.types";
 
 type ContourExportOptions = GeoJsonDownloadOptions | WktDownloadOptions;

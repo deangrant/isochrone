@@ -12,12 +12,12 @@ pnpm validate:skills
 
 Map errors to skills:
 
-| Error theme | Skill |
-| ----------- | ----- |
-| JSDoc, block comments, callback voice | `typescript-jsdoc-style` |
-| Folder layout, barrels, loose helpers | `typescript-project-structure` |
-| Layer inversion, service naming | `typescript-solid-design` + `reachability-web` |
-| Reachability file location | `reachability-web` |
+| Error theme                           | Skill                                          |
+| ------------------------------------- | ---------------------------------------------- |
+| JSDoc, block comments, callback voice | `typescript-jsdoc-style`                       |
+| Folder layout, barrels, loose helpers | `typescript-project-structure`                 |
+| Layer inversion, service naming       | `typescript-solid-design` + `reachability-web` |
+| Reachability file location            | `reachability-web`                             |
 
 Fix violations in code. Do not weaken `scripts/validate-skills.mjs` unless the user asks.
 

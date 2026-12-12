@@ -1,4 +1,5 @@
-import { type ReactNode, useCallback, useContext, useMemo } from "react";
+import type { ReactNode } from "react";
+import { useCallback, useContext, useMemo } from "react";
 import { useServices } from "@/contexts/ServicesContext";
 import { computeBounds } from "@/pages/Reachability/utils/geo-bounds";
 import type { MapViewState } from "@/types/reachability.types";

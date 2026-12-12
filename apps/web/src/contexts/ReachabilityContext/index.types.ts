@@ -2,14 +2,13 @@ import type { FeatureCollection } from "geojson";
 import type { ExcludeOptionValue } from "@/pages/Reachability/constants/exclude-options.constants";
 import type { TravelMode } from "@/pages/Reachability/constants/travel-modes.constants";
 import type { GeocodingSuggestion } from "@/types/geocoding.types";
-
-/** Map camera state and geographic origin types re-exported for context consumers. */
-export type {
+import type {
   MapViewState,
   ReachabilityOrigin,
 } from "@/types/reachability.types";
 
-import type {
+/** Map camera state and geographic origin types re-exported for context consumers. */
+export type {
   MapViewState,
   ReachabilityOrigin,
 } from "@/types/reachability.types";

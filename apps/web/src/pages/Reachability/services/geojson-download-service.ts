@@ -34,6 +34,6 @@ export function downloadGeoJson(options: GeoJsonDownloadOptions): void {
  * Builds a timestamped export filename.
  */
 export function buildFilename(): string {
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const stamp = new Date().toISOString().replace(/[:.]/gu, "-");
   return `reachability-${stamp}.geojson`;
 }

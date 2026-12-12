@@ -1,4 +1,5 @@
-import { type CSSProperties, lazy, Suspense, useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Spinner } from "@/components/core/Spinner";
 import { getMapboxAccessToken } from "@/constants/mapbox.constants";
 import {

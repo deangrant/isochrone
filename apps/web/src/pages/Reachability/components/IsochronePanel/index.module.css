@@ -31,7 +31,6 @@
   min-height: 0;
   padding: var(--space-3) var(--space-4);
   overflow: auto;
-  scrollbar-width: none;
 }
 
 .fields::-webkit-scrollbar {
@@ -74,7 +73,14 @@
 
 .slider {
   width: 100%;
-  accent-color: var(--color-accent);
+}
+
+.slider::-webkit-slider-thumb {
+  background: var(--color-accent);
+}
+
+.slider::-moz-range-thumb {
+  background: var(--color-accent);
 }
 
 .sliderValue {

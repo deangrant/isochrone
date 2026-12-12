@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { ExcludeOptionValue } from "@/pages/Reachability/constants/exclude-options.constants";
 import { useIsochronePanelHandlers } from "./use-isochrone-panel-handlers";
 
-const DATE_TIME_LOCAL_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+const DATE_TIME_LOCAL_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/u;
 
 function createChangeEvent(
   value: string | boolean,

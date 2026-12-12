@@ -158,5 +158,7 @@ describe("useGeocodingSuggestions", () => {
     act(() => {
       deferred.reject(new DOMException("Aborted", "AbortError"));
     });
+
+    expect(geocoding.search).toHaveBeenCalled();
   });
 });

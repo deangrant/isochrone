@@ -6,10 +6,8 @@ import {
   MISSING_START_LOCATION_MESSAGE,
   REACH_CALCULATION_FAILED_MESSAGE,
 } from "@/pages/Reachability/constants/reachability-ui-copy";
-import {
-  TRAVEL_MODE_OPTIONS,
-  type TravelMode,
-} from "@/pages/Reachability/constants/travel-modes.constants";
+import type { TravelMode } from "@/pages/Reachability/constants/travel-modes.constants";
+import { TRAVEL_MODE_OPTIONS } from "@/pages/Reachability/constants/travel-modes.constants";
 import { runReachabilityCalculation } from "@/pages/Reachability/utils/run-reachability-calculation";
 import type { ReachabilityOrigin } from "@/types/reachability.types";
 import type { IReachabilityClient } from "@/types/reachability-client.types";
