@@ -11,8 +11,8 @@ reviewing **TypeScript** modules, classes, interfaces, and services.
 
 ## Files
 
-| File | Purpose |
-| ---- | ------- |
-| [SKILL.md](SKILL.md) | Skill definition: narrative guide and checklist |
-| [reference.md](reference.md) | Lookup tables and idioms |
-| [examples.md](examples.md) | Before/after TypeScript snippets |
+| File                         | Purpose                                         |
+| ---------------------------- | ----------------------------------------------- |
+| [SKILL.md](SKILL.md)         | Skill definition: narrative guide and checklist |
+| [reference.md](reference.md) | Lookup tables and idioms                        |
+| [examples.md](examples.md)   | Before/after TypeScript snippets                |

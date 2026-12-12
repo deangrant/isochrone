@@ -17,19 +17,19 @@ Runs: `validate:skills` → `biome ci .` → `test` → `build`.
 
 ## When to add React Doctor
 
-| Change | Also run |
-| ------ | -------- |
-| React components or hooks | `pnpm doctor:full` or `pnpm doctor:changed` |
-| Non-React config/docs only | skip doctor |
+| Change                     | Also run                                    |
+| -------------------------- | ------------------------------------------- |
+| React components or hooks  | `pnpm doctor:full` or `pnpm doctor:changed` |
+| Non-React config/docs only | skip doctor                                 |
 
 ## Incremental checks
 
-| Goal | Command |
-| ---- | ------- |
-| Skills/structure only | `pnpm validate:skills` |
-| Lint/format only | `pnpm exec biome ci .` |
-| Single test file | `pnpm --filter web exec vitest run <path>` |
-| Bundle analysis | `pnpm analyze:bundle` |
+| Goal                  | Command                                    |
+| --------------------- | ------------------------------------------ |
+| Skills/structure only | `pnpm validate:skills`                     |
+| Lint/format only      | `pnpm exec biome ci .`                     |
+| Single test file      | `pnpm --filter web exec vitest run <path>` |
+| Bundle analysis       | `pnpm analyze:bundle`                      |
 
 ## CI parity
 

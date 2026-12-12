@@ -6,7 +6,7 @@ export interface ParsedCoordinates {
   lon: number;
 }
 
-const COORDINATE_SPLIT_PATTERN = /[,\s]+/;
+const COORDINATE_SPLIT_PATTERN = /[,\s]+/u;
 
 /**
  * Parses a latitude/longitude string such as `51.5, -0.12` or `51.5 -0.12`.

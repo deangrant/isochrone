@@ -2,7 +2,7 @@ name: Lint
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
 
 concurrency:
@@ -51,7 +51,6 @@ jobs:
 
       - name: Validate lockfile
         run: pnpm lint:lockfile
-
 
   react-doctor:
     runs-on: ubuntu-latest

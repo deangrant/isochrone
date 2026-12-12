@@ -6,29 +6,30 @@ afterEach(() => {
   cleanup();
 });
 
+function Harness({ onClose, open }: { onClose: () => void; open: boolean }) {
+  return (
+    <>
+      <button type="button">Outside</button>
+      <Modal onClose={onClose} open={open} title="Confirm">
+        <button type="button">Inside</button>
+      </Modal>
+    </>
+  );
+}
+
 describe("Modal", () => {
   it("restores focus to the previously focused element when closed", () => {
     const onClose = vi.fn();
-    function Harness({ open }: { open: boolean }) {
-      return (
-        <>
-          <button type="button">Outside</button>
-          <Modal onClose={onClose} open={open} title="Confirm">
-            <button type="button">Inside</button>
-          </Modal>
-        </>
-      );
-    }
 
-    const { rerender } = render(<Harness open={false} />);
+    const { rerender } = render(<Harness onClose={onClose} open={false} />);
     const outside = screen.getByRole("button", { name: "Outside" });
     outside.focus();
     expect(document.activeElement).toBe(outside);
 
-    rerender(<Harness open />);
+    rerender(<Harness onClose={onClose} open />);
     expect(screen.getByRole("dialog", { name: "Confirm" })).toBeVisible();
 
-    rerender(<Harness open={false} />);
+    rerender(<Harness onClose={onClose} open={false} />);
     expect(document.activeElement).toBe(outside);
   });
 });

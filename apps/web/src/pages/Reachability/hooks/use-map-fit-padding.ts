@@ -1,8 +1,9 @@
-import { type RefObject, useLayoutEffect, useState } from "react";
+import type { RefObject } from "react";
+import { useLayoutEffect, useState } from "react";
 import { REACHABILITY_LAYOUT_BREAKPOINT_PX } from "@/pages/Reachability/constants/reachability-layout.constants";
+import type { MapFitPadding } from "@/pages/Reachability/utils/map-fit-padding";
 import {
   desktopSidePanelFallbackPadding,
-  type MapFitPadding,
   panelRectToFitPadding,
 } from "@/pages/Reachability/utils/map-fit-padding";
 

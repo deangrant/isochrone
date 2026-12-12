@@ -1,5 +1,6 @@
 import type { Map as MapboxMap } from "mapbox-gl";
-import { type RefObject, useEffect, useRef } from "react";
+import type { RefObject } from "react";
+import { useEffect, useRef } from "react";
 import { MAPBOX_STYLE_URL } from "@/pages/Reachability/constants/reachability-layout.constants";
 import { addReachabilityMapLayers } from "@/pages/Reachability/utils/map-layers";
 import type { MapViewState } from "@/types/reachability.types";

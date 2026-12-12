@@ -6,22 +6,23 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const WEB_SRC = path.join(ROOT, "apps/web/src");
 
 const COMPONENT_BARREL_PATTERN =
-  /apps\/web\/src\/components\/(core|patterns|containers|layouts)\/index\.ts$/;
+  /apps\/web\/src\/components\/(?:core|patterns|containers|layouts)\/index\.ts$/u;
 const LOOSE_HELPER_PATTERNS = [
-  /apps\/web\/src\/components\/.*\/(helpers|row-actions)\.ts$/,
-  /apps\/web\/src\/pages\/Reachability\/components\/.*\/(map-helpers|map-layers|row-actions|contour-exporters|contour-export-options|export-format-options)\.ts$/,
+  /apps\/web\/src\/components\/.*\/(?:helpers|row-actions)\.ts$/u,
+  /apps\/web\/src\/pages\/Reachability\/components\/.*\/(?:map-helpers|map-layers|row-actions|contour-exporters|contour-export-options|export-format-options)\.ts$/u,
 ];
 const EXPORT_FUNCTION_PATTERN =
-  /^(?:export\s+)?(?:async\s+)?function\s+([A-Za-z0-9_]+)/;
-const EXPORT_INTERFACE_PATTERN = /^export\s+interface\s+([A-Za-z0-9_]+)/;
-const EXPORT_TYPE_PATTERN = /^export\s+type\s+([A-Za-z0-9_]+)/;
-const EXPORT_CLASS_PATTERN = /^export\s+class\s+([A-Za-z0-9_]+)/;
-const EXPORT_CONST_PATTERN = /^export\s+const\s+([A-Za-z0-9_]+)/;
+  /^(?:export\s+)?(?:async\s+)?function\s+(?<name>[A-Za-z0-9_]+)/u;
+const EXPORT_INTERFACE_PATTERN =
+  /^export\s+interface\s+(?<name>[A-Za-z0-9_]+)/u;
+const EXPORT_TYPE_PATTERN = /^export\s+type\s+(?<name>[A-Za-z0-9_]+)/u;
+const EXPORT_CLASS_PATTERN = /^export\s+class\s+(?<name>[A-Za-z0-9_]+)/u;
+const EXPORT_CONST_PATTERN = /^export\s+const\s+(?<name>[A-Za-z0-9_]+)/u;
 const COMPONENT_TYPES_IMPORT_PATTERN =
-  /from\s+["'][^"']*\/components\/[^"']+\/index\.types["']/;
-const MULTILINE_BLOCK_COMMENT_PATTERN = /\/\*(?!\*)/;
-const CALLED_WHEN_PATTERN = /Called when/i;
-const TEST_FILE_SUFFIX_PATTERN = /\.test\.ts$/;
+  /from\s+["'][^"']*\/components\/[^"']+\/index\.types["']/u;
+const MULTILINE_BLOCK_COMMENT_PATTERN = /\/\*(?!\*)/u;
+const CALLED_WHEN_PATTERN = /Called when/iu;
+const TEST_FILE_SUFFIX_PATTERN = /\.test\.ts$/u;
 
 const TOP_LEVEL_CONSTANTS_ALLOWLIST = new Set(["mapbox.constants.ts"]);
 const TOP_LEVEL_UTILS_ALLOWLIST = new Set([
@@ -29,12 +30,12 @@ const TOP_LEVEL_UTILS_ALLOWLIST = new Set([
   "datetime-picker.ts",
 ]);
 const FORBIDDEN_TOP_LEVEL_CONSTANT_PATTERNS = [
-  /^reachability-/,
-  /^travel-modes/,
-  /^exclude-options/,
-  /^contour/,
-  /^contours\.constants/,
-  /^api\.constants/,
+  /^reachability-/u,
+  /^travel-modes/u,
+  /^exclude-options/u,
+  /^contour/u,
+  /^contours\.constants/u,
+  /^api\.constants/u,
 ];
 const REACHABILITY_EXPORT_SERVICES = [
   "geojson-download-service.ts",
@@ -230,7 +231,7 @@ function validateExportedSymbolJSDocInFile(file) {
 
       if (!exportedSymbolHasJSDoc(lines, index)) {
         errors.push(
-          `${rel(file)}:${index + 1}: exported symbol ${match[1]} missing JSDoc`,
+          `${rel(file)}:${index + 1}: exported symbol ${match.groups.name} missing JSDoc`,
         );
       }
       break;
@@ -363,7 +364,7 @@ function validateNoMultilineBlockComments(files) {
     }
 
     const content = readFileSync(file, "utf8");
-    const withoutJSDoc = content.replace(/\/\*\*[\s\S]*?\*\//g, "");
+    const withoutJSDoc = content.replace(/\/\*\*[\s\S]*?\*\//gu, "");
     if (MULTILINE_BLOCK_COMMENT_PATTERN.test(withoutJSDoc)) {
       errors.push(
         `${rel(file)}: use repeated // line comments instead of /* */ blocks`,

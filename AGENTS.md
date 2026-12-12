@@ -18,14 +18,14 @@ Reachability Map is a browser-based isochrone explorer. Users search for a start
 location, choose travel mode and time limits, visualize reachability on a Mapbox
 map, and export contours as GeoJSON or WKT.
 
-| Package / area | Path | Role |
-| -------------- | ---- | ---- |
-| Web SPA | `apps/web` | React + Vite UI; Mapbox map, geocoding, isochrone API |
+| Package / area    | Path                               | Role                                                            |
+| ----------------- | ---------------------------------- | --------------------------------------------------------------- |
+| Web SPA           | `apps/web`                         | React + Vite UI; Mapbox map, geocoding, isochrone API           |
 | Reachability page | `apps/web/src/pages/Reachability/` | Page-local components, constants, utils, types, services, hooks |
-| Shared UI | `apps/web/src/components/` | `core/` and `patterns/` only |
-| Services | `apps/web/src/services/` | Mapbox geocoding and isochrone adapters |
-| Types | `apps/web/src/types/` | Service ports and shared client types |
-| Skills CI | `scripts/validate-skills.mjs` | Structural and JSDoc enforcement for `apps/web/src` |
+| Shared UI         | `apps/web/src/components/`         | `core/` and `patterns/` only                                    |
+| Services          | `apps/web/src/services/`           | Mapbox geocoding and isochrone adapters                         |
+| Types             | `apps/web/src/types/`              | Service ports and shared client types                           |
+| Skills CI         | `scripts/validate-skills.mjs`      | Structural and JSDoc enforcement for `apps/web/src`             |
 
 **Hard invariants (never violate):**
 
@@ -105,15 +105,15 @@ the task being performed.
 
 Read the matching skill **before** editing that area. Load only what the task needs.
 
-| If you are changing… | Read first |
-| -------------------- | ---------- |
-| Reachability UI, map, contexts, isochrone flow | [`reachability-web`](.agents/skills/reachability-web/) |
-| New components / folder layout | [`typescript-project-structure`](.agents/skills/typescript-project-structure/) |
-| Services, DI, module boundaries | [`typescript-solid-design`](.agents/skills/typescript-solid-design/) |
-| JSDoc / comments | [`typescript-jsdoc-style`](.agents/skills/typescript-jsdoc-style/) |
-| Tests | [`vitest-reachability`](.agents/skills/vitest-reachability/) |
-| React structure / a11y / bundle issues | [`react-doctor`](.agents/skills/react-doctor/) |
-| Verification / definition of done | [`agent-verification`](.agents/skills/agent-verification/) |
+| If you are changing…                           | Read first                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| Reachability UI, map, contexts, isochrone flow | [`reachability-web`](.agents/skills/reachability-web/)                         |
+| New components / folder layout                 | [`typescript-project-structure`](.agents/skills/typescript-project-structure/) |
+| Services, DI, module boundaries                | [`typescript-solid-design`](.agents/skills/typescript-solid-design/)           |
+| JSDoc / comments                               | [`typescript-jsdoc-style`](.agents/skills/typescript-jsdoc-style/)             |
+| Tests                                          | [`vitest-reachability`](.agents/skills/vitest-reachability/)                   |
+| React structure / a11y / bundle issues         | [`react-doctor`](.agents/skills/react-doctor/)                                 |
+| Verification / definition of done              | [`agent-verification`](.agents/skills/agent-verification/)                     |
 
 Cross-cutting changes (e.g. new context slice + map hook + service port): read
 [ARCHITECTURE.md](.agents/docs/ARCHITECTURE.md) and every affected skill.
@@ -192,12 +192,12 @@ A change is complete when:
 4. `/isochrone-verify` or `pnpm verify` was run when the change is merge-ready, or you explicitly report what was skipped and why.
 5. README, ARCHITECTURE, or DESIGN were updated if behavior, contracts, or UI tokens changed.
 
-| Touched area | Minimum verification |
-| ------------ | -------------------- |
-| `apps/web/src` TypeScript | `pnpm validate:skills` |
-| `apps/web` logic or UI | colocated Vitest for changed paths, or `pnpm test` |
-| React UI structure / hooks | also `pnpm doctor:full` |
-| Any merge-ready claim | `pnpm verify` |
+| Touched area               | Minimum verification                               |
+| -------------------------- | -------------------------------------------------- |
+| `apps/web/src` TypeScript  | `pnpm validate:skills`                             |
+| `apps/web` logic or UI     | colocated Vitest for changed paths, or `pnpm test` |
+| React UI structure / hooks | also `pnpm doctor:full`                            |
+| Any merge-ready claim      | `pnpm verify`                                      |
 
 - Do not claim a check passed unless it was actually run and passed.
 - If verification cannot be completed, clearly state what was not run and why.

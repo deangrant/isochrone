@@ -1,9 +1,8 @@
-import { type ChangeEvent, useCallback } from "react";
+import type { ChangeEvent } from "react";
+import { useCallback } from "react";
 import { TravelModeIcon } from "@/pages/Reachability/components/TravelModeIcon";
-import {
-  TRAVEL_MODE_OPTIONS,
-  type TravelMode,
-} from "@/pages/Reachability/constants/travel-modes.constants";
+import type { TravelMode } from "@/pages/Reachability/constants/travel-modes.constants";
+import { TRAVEL_MODE_OPTIONS } from "@/pages/Reachability/constants/travel-modes.constants";
 import styles from "./index.module.css";
 import type { TravelModeTilesProps } from "./index.types";
 

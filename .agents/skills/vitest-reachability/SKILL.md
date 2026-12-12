@@ -23,16 +23,16 @@ Apply when adding or changing tests under `apps/web/src`.
 
 ## High-value test areas
 
-| Area | Focus |
-| ---- | ----- |
-| `mapbox-geocoding-service` | URL params, short query, malformed response, abort |
-| `use-reachability-origin` | Query edits, coordinate parsing, clear origin |
-| `run-reachability-calculation` | Bounds, exclude gating, depart_at |
-| `use-reachability-calculation` | Abort, double-calculate, unmount |
-| `build-contours` | Duplicate intervals throw |
-| `parse-coordinates` | Lon-lat order, boundary values |
-| `LocationSearch` | Duplicate suggestion labels |
-| Export services | Download triggers, error paths |
+| Area                           | Focus                                              |
+| ------------------------------ | -------------------------------------------------- |
+| `mapbox-geocoding-service`     | URL params, short query, malformed response, abort |
+| `use-reachability-origin`      | Query edits, coordinate parsing, clear origin      |
+| `run-reachability-calculation` | Bounds, exclude gating, depart_at                  |
+| `use-reachability-calculation` | Abort, double-calculate, unmount                   |
+| `build-contours`               | Duplicate intervals throw                          |
+| `parse-coordinates`            | Lon-lat order, boundary values                     |
+| `LocationSearch`               | Duplicate suggestion labels                        |
+| Export services                | Download triggers, error paths                     |
 
 ## Commands
 

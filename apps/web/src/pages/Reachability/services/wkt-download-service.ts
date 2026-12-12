@@ -35,6 +35,6 @@ export function downloadWkt(options: WktDownloadOptions): void {
  * Builds a timestamped WKT export filename.
  */
 export function buildWktFilename(): string {
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const stamp = new Date().toISOString().replace(/[:.]/gu, "-");
   return `reachability-${stamp}.wkt`;
 }

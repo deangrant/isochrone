@@ -19,8 +19,8 @@ Browser (Vite React SPA) ──► Mapbox GL JS (map tiles)
          └──► Mapbox Isochrone API (travel-time contours)
 ```
 
-| Package | Role |
-| --- | --- |
+| Package                | Role                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
 | [`apps/web`](apps/web) | Vite React SPA — settings panel, lazy Mapbox map, geocoding, isochrone calculation, export |
 
 Deeper module maps, calculation flow, and bundle strategy:
@@ -42,9 +42,9 @@ pnpm install
 cp apps/web/.env.example apps/web/.env
 ```
 
-| Variable | Required | Notes |
-| --- | --- | --- |
-| `VITE_MAPBOX_GL_JS_PUBLIC` | Yes | Public Mapbox token (`pk.*`). Enable **Maps**, **Geocoding**, and **Isochrone API** scopes in your [Mapbox account](https://account.mapbox.com/). Restrict token URLs in the [Mapbox token UI](https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions) — include `http://localhost:5173` for local development. |
+| Variable                   | Required | Notes                                                                                                                                                                                                                                                                                                                     |
+| -------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_MAPBOX_GL_JS_PUBLIC` | Yes      | Public Mapbox token (`pk.*`). Enable **Maps**, **Geocoding**, and **Isochrone API** scopes in your [Mapbox account](https://account.mapbox.com/). Restrict token URLs in the [Mapbox token UI](https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions) — include `http://localhost:5173` for local development. |
 
 ## Develop
 
@@ -52,8 +52,8 @@ cp apps/web/.env.example apps/web/.env
 pnpm dev
 ```
 
-| Process | URL |
-| --- | --- |
+| Process  | URL                                            |
+| -------- | ---------------------------------------------- |
 | Vite app | [http://localhost:5173](http://localhost:5173) |
 
 If Vite picks a different port because `:5173` is busy, add that origin to your
@@ -91,29 +91,29 @@ CI (see [`.github/workflows/`](.github/workflows/)):
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `pnpm dev` | Run the web app in development |
-| `pnpm build` | Production build (`apps/web`) |
-| `pnpm test` | Run Vitest unit tests |
-| `pnpm verify` | Full local CI: `validate:skills`, Biome CI, test, build |
-| `pnpm check` | Biome check (format + lint) |
-| `pnpm format` / `pnpm lint` | Format or lint only |
-| `pnpm validate:skills` | Enforce project structure and JSDoc rules |
-| `pnpm doctor` / `pnpm doctor:full` / `pnpm doctor:changed` | React Doctor |
-| `pnpm analyze:bundle` | Production build with bundle treemap |
+| Script                                                     | Description                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------- |
+| `pnpm dev`                                                 | Run the web app in development                          |
+| `pnpm build`                                               | Production build (`apps/web`)                           |
+| `pnpm test`                                                | Run Vitest unit tests                                   |
+| `pnpm verify`                                              | Full local CI: `validate:skills`, Biome CI, test, build |
+| `pnpm check`                                               | Biome check (format + lint)                             |
+| `pnpm format` / `pnpm lint`                                | Format or lint only                                     |
+| `pnpm validate:skills`                                     | Enforce project structure and JSDoc rules               |
+| `pnpm doctor` / `pnpm doctor:full` / `pnpm doctor:changed` | React Doctor                                            |
+| `pnpm analyze:bundle`                                      | Production build with bundle treemap                    |
 
 ## What you can configure
 
-| Setting | Behavior |
-| --- | --- |
-| Location | Forward geocode search or paste coordinates |
-| Travel mode | Driving, Traffic, Walking, Cycling (Mapbox routing profiles) |
-| Time intervals | One or more contour minutes (unique, strictly increasing) |
+| Setting                 | Behavior                                                                    |
+| ----------------------- | --------------------------------------------------------------------------- |
+| Location                | Forward geocode search or paste coordinates                                 |
+| Travel mode             | Driving, Traffic, Walking, Cycling (Mapbox routing profiles)                |
+| Time intervals          | One or more contour minutes (unique, strictly increasing)                   |
 | Exclude (driving modes) | Optional road classes to avoid (tolls, motorways, ferries, cash-only tolls) |
-| Depart at | Optional departure time for traffic-aware profiles |
-| Contour smoothing | Denoise and generalize parameters passed to the Isochrone API |
-| Export | Download contours as **GeoJSON** or **WKT** |
+| Depart at               | Optional departure time for traffic-aware profiles                          |
+| Contour smoothing       | Denoise and generalize parameters passed to the Isochrone API               |
+| Export                  | Download contours as **GeoJSON** or **WKT**                                 |
 
 Open the in-app **User guide** (help control on the map) for plain-language
 explanations of each setting.
@@ -139,13 +139,13 @@ Map data © [Mapbox](https://www.mapbox.com/) © [OpenStreetMap](https://www.ope
 
 ## Agents and docs
 
-| Doc | Purpose |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Agent orientation, skills, commands, definition of done |
-| [`.agents/docs/ARCHITECTURE.md`](.agents/docs/ARCHITECTURE.md) | System architecture and module maps |
-| [`.agents/docs/DESIGN.md`](.agents/docs/DESIGN.md) | Design tokens and UI conventions |
-| [DeepWiki](https://deepwiki.com/deangrant/isochrone) | Indexed project wiki |
-| [`.agents/skills/`](.agents/skills/) | Task-specific implementation skills |
+| Doc                                                            | Purpose                                                 |
+| -------------------------------------------------------------- | ------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)                                       | Agent orientation, skills, commands, definition of done |
+| [`.agents/docs/ARCHITECTURE.md`](.agents/docs/ARCHITECTURE.md) | System architecture and module maps                     |
+| [`.agents/docs/DESIGN.md`](.agents/docs/DESIGN.md)             | Design tokens and UI conventions                        |
+| [DeepWiki](https://deepwiki.com/deangrant/isochrone)           | Indexed project wiki                                    |
+| [`.agents/skills/`](.agents/skills/)                           | Task-specific implementation skills                     |
 
 ## License
 
